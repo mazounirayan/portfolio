@@ -8,7 +8,11 @@ export type Job = {
 };
 
 // hidden : projet masqué du site (gardé ici pour pouvoir le réafficher)
-export type LabItem = { name: string; kind: string; line: string; hidden?: boolean };
+// demo et code : liens publics (démo en ligne, dépôt GitHub)
+export type LabItem = { name: string; kind: string; line: string; demo?: string; code?: string; hidden?: boolean };
+
+const gh = 'https://github.com/mazounirayan/';
+const pages = 'https://mazounirayan.github.io/';
 
 export const work: Job[] = [
   {
@@ -53,8 +57,41 @@ export const work: Job[] = [
 ];
 
 export const labo: LabItem[] = [
-  { name: 'Évasion Mystique', kind: 'Web · Réservation', line: 'Une vitrine d’escape game et son espace de gestion, en démo en ligne.' },
-  { name: 'Passerelle', kind: 'Web · Associatif', line: 'Un site associatif et son backoffice : événements, demandes d’accompagnement, dons.' },
+  {
+    name: 'Student Project Manager',
+    kind: 'Web · Éducation',
+    line: 'Le suivi des projets étudiants, de la constitution des groupes à la soutenance et aux notes.',
+    demo: `${pages}student-project-manager/`,
+    code: `${gh}student-project-manager`,
+  },
+  {
+    name: 'Passerelle',
+    kind: 'Web · Associatif',
+    line: 'Un site associatif et son backoffice : événements, demandes d’accompagnement, dons.',
+    demo: `${pages}passerelle/`,
+    code: `${gh}passerelle`,
+  },
+  {
+    name: 'Évasion Mystique',
+    kind: 'Web · Réservation',
+    line: 'Une vitrine d’escape game et son espace de gestion.',
+    demo: `${pages}escape-game-site/`,
+    code: `${gh}escape-game-site`,
+  },
+  {
+    name: 'Le Manoir d’Ombre',
+    kind: 'Web · Creative dev',
+    line: 'Une expérience web gothique et interactive autour de l’inventaire d’un manoir en 1889.',
+    demo: `${pages}le-manoir-d-ombre/`,
+    code: `${gh}le-manoir-d-ombre`,
+  },
+  {
+    name: 'Gazette du Manoir',
+    kind: 'Web · Creative dev',
+    line: 'Un feuilleton web façon Grand-Guignol, sans dépendance ni compilation.',
+    demo: `${pages}gazette-du-manoir/`,
+    code: `${gh}gazette-du-manoir`,
+  },
   { name: 'ShelfScan', kind: 'Vision · Retail', line: 'Analyse d’une photo de rayon : produits détectés, facings et indicateurs.' },
   { name: 'ScentRadar', kind: 'Data · Découverte', line: 'Trouver un parfum proche par ses accords, son prix et sa saison.', hidden: true },
   { name: 'DocPDF', kind: 'Outil · Document', line: 'Rendre le PDF moins définitif : comprendre, transformer, générer.', hidden: true },

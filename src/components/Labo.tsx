@@ -14,7 +14,23 @@ export default function Labo() {
           <li key={item.name} className={styles.row} data-reveal>
             <span className={styles.name}>{item.name}</span>
             <span className={styles.kind}>{item.kind}</span>
-            <span className={styles.line}>{item.line}</span>
+            <span className={styles.line}>
+              {item.line}
+              {(item.demo || item.code) && (
+                <span className={styles.links}>
+                  {item.demo && (
+                    <a href={item.demo} target="_blank" rel="noopener noreferrer" aria-label={`Démo de ${item.name} (nouvel onglet)`}>
+                      Démo
+                    </a>
+                  )}
+                  {item.code && (
+                    <a href={item.code} target="_blank" rel="noopener noreferrer" aria-label={`Code de ${item.name} sur GitHub (nouvel onglet)`}>
+                      Code
+                    </a>
+                  )}
+                </span>
+              )}
+            </span>
           </li>
         ))}
       </ul>

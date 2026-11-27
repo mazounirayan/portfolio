@@ -89,6 +89,26 @@
   font-size: 15px;
 }
 
+.links {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  transition: color 0.3s;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--accent);
+}
+
 @media (max-width: 820px) {
   .row {
     grid-template-columns: 1fr;
