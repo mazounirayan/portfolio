@@ -2,7 +2,7 @@ import type { Track } from '@/content/playlist';
 
 export type ResolvedTrack = { preview: string; cover: string; link: string };
 
-type DeezerItem = { preview?: string; link?: string; album?: { cover_medium?: string } };
+type DeezerItem = { preview?: string; link?: string; album?: { cover_big?: string; cover_medium?: string } };
 
 // L'API publique de Deezer n'autorise pas le CORS : on passe par JSONP (output=jsonp)
 export function deezerSearchUrl(t: Track): string {
@@ -15,7 +15,7 @@ export function pickResult(json: unknown): ResolvedTrack | null {
   if (!Array.isArray(data)) return null;
   const hit = (data as DeezerItem[]).find((d) => typeof d?.preview === 'string' && d.preview.length > 0);
   if (!hit?.preview) return null;
-  return { preview: hit.preview, cover: hit.album?.cover_medium ?? '', link: hit.link ?? '' };
+  return { preview: hit.preview, cover: hit.album?.cover_big ?? hit.album?.cover_medium ?? '', link: hit.link ?? '' };
 }
 
 export function fallbackLink(t: Track): string {

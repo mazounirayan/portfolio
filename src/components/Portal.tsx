@@ -7,7 +7,7 @@ import { eras } from '@/content/profile';
 import Ring from './Ring';
 import styles from './Portal.module.css';
 
-// Le portail : on traverse l'anneau une fois par époque
+// Le portail : on parcourt les étapes clés autour de l'anneau
 export default function Portal() {
   const root = useRef<HTMLElement>(null);
 
@@ -22,19 +22,18 @@ export default function Portal() {
       const n = eras.length;
 
       gsap.set([...years, ...captions], { autoAlpha: 0 });
-      // Centrage géré par GSAP (le CSS `translate` serait écrasé par les transformations)
       gsap.set([`.${styles.portal}`, `.${styles.glow}`], { xPercent: -50, yPercent: -50 });
-      gsap.set(years, { xPercent: -50, yPercent: -20, scale: 0.9 });
-      gsap.set(captions, { y: 40 });
+      gsap.set(years, { xPercent: -50, yPercent: -35, scale: 0.92 });
+      gsap.set(captions, { y: 28 });
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: el,
           start: 'top top',
-          end: `+=${(n + 0.5) * 100}%`,
+          end: `+=${n * 55}%`,
           pin: `.${styles.stage}`,
-          scrub: 0.8,
+          scrub: 0.6,
           anticipatePin: 1,
         },
       });
@@ -42,24 +41,31 @@ export default function Portal() {
       for (let i = 0; i < n; i++) {
         const at = i;
         // Entrée de l'époque
-        tl.to(years[i], { autoAlpha: 1, yPercent: -50, scale: 1, duration: 0.35, ease: 'power2.out' }, at)
-          .to(captions[i], { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out' }, at + 0.08)
-          // On traverse l'anneau
-          .fromTo(`.${styles.portal}`, { scale: 0.62, rotate: i * 40 }, { scale: 1.9, rotate: i * 40 + 40, duration: 1 }, at)
-          .fromTo(`.${styles.glow}`, { autoAlpha: 0.2, scale: 0.6 }, { autoAlpha: 0.9, scale: 1.4, duration: 1 }, at)
+        tl.to(years[i], { autoAlpha: 1, yPercent: -50, scale: 1, duration: 0.3, ease: 'power2.out' }, at)
+          .to(captions[i], { autoAlpha: 1, y: 0, duration: 0.28, ease: 'power2.out' }, at + 0.06)
+          // Seul le cadran gradué tourne : les dates restent droites et lisibles, et l'échelle reste maîtrisée
+          .fromTo(`.${styles.portal}`, { scale: 0.88 }, { scale: 1.04, duration: 1 }, at)
+          .fromTo(
+            `.${styles.portal} [data-ring-dial]`,
+            { rotate: i * 45, svgOrigin: '200 200' },
+            { rotate: (i + 1) * 45, svgOrigin: '200 200', duration: 1 },
+            at,
+          )
+          .fromTo(`.${styles.glow}`, { autoAlpha: 0.22, scale: 0.8 }, { autoAlpha: 0.65, scale: 1.1, duration: 1 }, at)
           .to(`.${styles.bar}`, { scaleX: (i + 1) / n, duration: 0.3 }, at);
-        // Sortie (sauf la dernière, qui reste à l'écran)
+
+        // Sortie (y compris une sortie douce de la dernière pour ne pas baver sur la section suivante)
         if (i < n - 1) {
-          tl.to(years[i], { autoAlpha: 0, yPercent: -80, scale: 1.08, duration: 0.3, ease: 'power2.in' }, at + 0.7).to(
+          tl.to(years[i], { autoAlpha: 0, yPercent: -68, scale: 1.05, duration: 0.28, ease: 'power2.in' }, at + 0.72).to(
             captions[i],
-            { autoAlpha: 0, y: -30, duration: 0.25, ease: 'power2.in' },
-            at + 0.72,
+            { autoAlpha: 0, y: -22, duration: 0.24, ease: 'power2.in' },
+            at + 0.74,
           );
         }
       }
-      // Le rappel « continuer à défiler » disparaît sur la dernière époque
-      tl.to(`.${styles.hint}`, { autoAlpha: 0, duration: 0.3 }, n - 1);
-      tl.to({}, { duration: 0.5 });
+
+      tl.to(`.${styles.hint}`, { autoAlpha: 0, duration: 0.25 }, n - 1);
+      tl.to({}, { duration: 0.25 });
     }, el);
 
     return () => ctx.revert();
@@ -69,7 +75,9 @@ export default function Portal() {
     <section ref={root} id="portail" className={styles.portal_section} aria-labelledby="portail-titre">
       <div className={styles.stage}>
         <div className={styles.head}>
-          <p id="portail-titre" className="mono">Mon parcours</p>
+          <p id="portail-titre" className="mono">
+            Mon parcours
+          </p>
           <div className={styles.track} aria-hidden="true">
             <span className={styles.bar} />
           </div>

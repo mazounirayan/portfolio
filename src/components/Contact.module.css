@@ -1,7 +1,15 @@
 .contact {
   position: relative;
-  padding: clamp(110px, 14vw, 180px) var(--gutter) 0;
+  padding: clamp(90px, 12vw, 150px) var(--gutter) 0;
   border-top: 1px solid var(--line);
+}
+
+.availability {
+  margin: -24px 0 36px;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .mail {
@@ -15,9 +23,10 @@
 
 .address {
   position: relative;
-  font-family: var(--font-serif), serif;
-  font-size: clamp(34px, 6.4vw, 108px);
-  line-height: 1;
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 4.4vw, 64px);
+  line-height: 1.05;
   letter-spacing: -0.03em;
   word-break: break-all;
   transition: color 0.3s;
@@ -46,16 +55,18 @@
 }
 
 .copy {
-  padding: 9px 16px;
+  padding: 9px 18px;
   border: 1px solid var(--line);
   border-radius: 40px;
-  color: var(--muted);
-  transition: color 0.3s, border-color 0.3s;
+  color: var(--ink);
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
 }
 
-.copy:hover {
+.copy:hover,
+.copied {
   color: var(--accent);
   border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .links {
@@ -76,16 +87,12 @@
   gap: 12px;
   padding: 30px 20px;
   font-family: var(--font-serif), serif;
-  font-size: clamp(24px, 2.6vw, 40px);
+  font-size: clamp(24px, 2.5vw, 38px);
   transition: color 0.3s, background 0.4s;
 }
 
 .links li:first-child a {
   padding-left: 0;
-}
-
-.links a .mono {
-  color: var(--dim);
 }
 
 .links a:hover {
@@ -98,9 +105,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  /* Bas généreux : la pastille du lecteur est fixée en bas à droite */
-  padding: 56px 0 120px;
-  margin-top: clamp(60px, 10vw, 140px);
+  padding: 48px 0 96px;
+  margin-top: clamp(50px, 8vw, 100px);
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
@@ -110,9 +116,9 @@
 }
 
 .tagline {
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-size: 22px;
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-style: normal;
+  font-size: 16px;
   color: var(--accent);
 }
 

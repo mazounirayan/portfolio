@@ -36,7 +36,7 @@ export const trips: Trip[] = [
       { city: 'Prague', country: 'Tchéquie', x: 79.4, y: 31.5 },
       { side: 'left', city: 'Vienne', country: 'Autriche', x: 85.5, y: 40.0 },
       { side: 'below', city: 'Bratislava', country: 'Slovaquie', x: 87.8, y: 40.2 },
-      { city: 'Budapest', country: 'Hongrie', x: 93.9, y: 43.2 },
+      { side: 'left', city: 'Budapest', country: 'Hongrie', x: 93.9, y: 43.2 },
     ],
   },
   {

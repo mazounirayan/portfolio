@@ -8,32 +8,32 @@
   overflow: hidden;
 }
 
-/* Faisceau chaud, très diffus */
+/* Lumière froide très discrète */
 .light {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60vmax 45vmax at var(--lx) var(--ly), rgba(232, 163, 61, 0.11), rgba(232, 163, 61, 0.035) 45%, transparent 70%),
-    radial-gradient(30vmax 22vmax at var(--lx) var(--ly), rgba(239, 233, 223, 0.045), transparent 70%);
-  animation: breathe 14s ease-in-out infinite alternate;
+    radial-gradient(58vmax 42vmax at var(--lx) var(--ly), rgba(104, 155, 242, 0.075), rgba(104, 155, 242, 0.02) 48%, transparent 72%),
+    radial-gradient(28vmax 20vmax at var(--lx) var(--ly), rgba(238, 241, 246, 0.03), transparent 70%);
+  animation: breathe 16s ease-in-out infinite alternate;
 }
 
-/* Reflet rouge sombre, comme le velours des fauteuils */
+/* Profondeur ardoise très légère en bas à gauche */
 .velvet {
   position: absolute;
   inset: 0;
-  background: radial-gradient(70vmax 40vmax at 8% 105%, rgba(120, 38, 18, 0.16), transparent 70%);
+  background: radial-gradient(65vmax 38vmax at 10% 105%, rgba(42, 62, 98, 0.14), transparent 70%);
 }
 
 .vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  background: radial-gradient(130% 100% at 50% 40%, transparent 58%, rgba(0, 0, 0, 0.48) 100%);
 }
 
 @keyframes breathe {
   from {
-    opacity: 0.85;
+    opacity: 0.88;
   }
   to {
     opacity: 1;

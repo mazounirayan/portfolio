@@ -5,8 +5,9 @@ export const profile = {
   firstName: 'Rayan',
   lastName: 'Mazouni',
   role: 'Développeur full-stack .NET / Angular',
+  availability: 'Basé à Paris, ouvert à un poste en CDI ou à une mission freelance (sur site ou remote).',
   intro:
-    'Trois ans d’alternance chez Novxtel sur un ERP utilisé chaque jour par plus de 700 personnes, et un Mastère en architecture logicielle à l’ESGI. Je travaille surtout en C#, ASP.NET, Angular et SQL Server.',
+    'Spécialisé en C#, ASP.NET, Angular et SQL Server. Après trois ans d’alternance chez Novxtel sur un ERP utilisé chaque jour par plus de 700 personnes et un Mastère Architecture Logicielle à l’ESGI, je conçois et fais évoluer des applications métier fiables.',
   tagline: 'Merci de votre visite.',
   email: 'mazounirayan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rayan-mazouni',
@@ -35,8 +36,8 @@ export const eras: Era[] = [
   },
   {
     year: '2026',
-    title: 'RT Solutions — SmartShelf AI',
-    detail: 'Mémoire avec RT Solutions sur l’IA pour analyser les rayons en supermarché. Fin de l’alternance chez Novxtel.',
+    title: 'SmartShelf AI & Freelance',
+    detail: 'Mémoire de fin d’études avec RT Solutions (analyse de rayons par IA), fin de l’alternance chez Novxtel et début en freelance (PistaPart).',
   },
   {
     year: 'Après',

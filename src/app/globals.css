@@ -1,13 +1,14 @@
 :root {
-  /* Noir chaud profond, éclairé par la lumière d'ambiance (Ambient.tsx) */
-  --bg: #080706;
-  --bg-2: #12100d;
-  --line: #2a2520;
-  --ink: #efe9df;
-  --muted: #8f897f;
-  --dim: #5f5a53;
-  --accent: #e8a33d;
-  --accent-soft: rgba(232, 163, 61, 0.14);
+  /* Anthracite neutre / ardoise + bleu acier sobre (remplace le noir-doré cliché) */
+  --bg: #0b0d10;
+  --bg-2: #14171c;
+  --line: #252a33;
+  --ink: #eef1f6;
+  --muted: #9aa3b2;
+  --dim: #7b8494;
+  --accent: #689bf2;
+  --accent-hover: #84b0f7;
+  --accent-soft: rgba(104, 155, 242, 0.12);
 
   --gutter: clamp(20px, 4vw, 56px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -78,17 +79,18 @@ button {
   outline-offset: 4px;
 }
 
-/* Petites mentions (dates, légendes, état du lecteur) : police du texte, casse normale */
+/* Mentions techniques (dates, légendes, état du lecteur) */
 .mono {
-  font-size: 13px;
-  letter-spacing: 0;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
 .serif {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif), var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .visually-hidden {
@@ -104,10 +106,12 @@ button {
 .line-mask {
   display: block;
   overflow: hidden;
-  /* Marge haute pour ne pas rogner les accents des capitales (É) */
-  padding-top: 0.16em;
-  margin-top: -0.16em;
-  padding-bottom: 0.06em;
+  padding-top: 0.14em;
+  margin-top: -0.14em;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.12em;
+  padding-right: 0.12em;
+  margin-right: -0.12em;
 }
 
 .line-mask > span {

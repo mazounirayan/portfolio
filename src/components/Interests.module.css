@@ -1,14 +1,14 @@
 .interests {
   position: relative;
-  padding: clamp(110px, 14vw, 180px) var(--gutter) clamp(60px, 8vw, 100px);
+  padding: clamp(90px, 12vw, 150px) var(--gutter) clamp(60px, 8vw, 100px);
   border-top: 1px solid var(--line);
 }
 
 .intro h3 {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--font-serif), serif;
   font-weight: 400;
-  font-size: clamp(34px, 3.6vw, 56px);
+  font-size: clamp(32px, 3.4vw, 52px);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -23,14 +23,14 @@
 .travel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  gap: clamp(28px, 5vw, 90px);
+  gap: clamp(28px, 5vw, 80px);
   align-items: center;
-  padding: 50px 0 clamp(70px, 9vw, 120px);
+  padding: 36px 0 clamp(56px, 7vw, 96px);
 }
 
 .trips {
   list-style: none;
-  margin: 34px 0 0;
+  margin: 28px 0 0;
   padding: 0;
   border-bottom: 1px solid var(--line);
 }
@@ -43,7 +43,7 @@
   padding: 14px 0;
   border-top: 1px solid var(--line);
   text-align: left;
-  transition: background 0.4s;
+  transition: background 0.3s;
 }
 
 .tripYear {
@@ -57,7 +57,7 @@
   font-family: var(--font-serif), serif;
   font-size: clamp(22px, 2vw, 30px);
   line-height: 1.1;
-  transition: color 0.3s, transform 0.5s var(--ease-out);
+  transition: color 0.3s, transform 0.45s var(--ease-out);
 }
 
 .tripCities {
@@ -68,7 +68,6 @@
 .tripOn .tripName,
 .tripRow:hover .tripName {
   color: var(--accent);
-  font-style: italic;
   transform: translateX(6px);
 }
 
@@ -80,19 +79,20 @@
   min-width: 0;
 }
 
-/* ---------- Écrans ---------- */
+/* ---------- Écrans (discret pour rester proportionné par rapport au pro) ---------- */
 .screens {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 5vw, 90px);
-  padding: 50px 0 clamp(70px, 9vw, 120px);
+  gap: clamp(24px, 4vw, 72px);
+  padding: 36px 0 clamp(24px, 4vw, 48px);
+  border-top: 1px solid var(--line);
 }
 
 .listTitle {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   font-family: var(--font-serif), serif;
   font-weight: 400;
-  font-size: clamp(26px, 2.4vw, 34px);
+  font-size: clamp(22px, 2vw, 28px);
   line-height: 1.1;
   color: var(--accent);
 }
@@ -104,24 +104,22 @@
 }
 
 .titles li {
-  padding: 8px 0;
+  padding: 10px 0;
   border-top: 1px solid var(--line);
   font-family: var(--font-serif), serif;
-  font-size: clamp(30px, 3.6vw, 56px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  transition: color 0.3s, transform 0.5s var(--ease-out);
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
-.titles li:hover {
+.titles li span {
+  display: inline-block;
+  transition: color 0.3s, transform 0.45s var(--ease-out);
+}
+
+.titles li:hover span {
   color: var(--accent);
-  font-style: italic;
-  transform: translateX(10px);
-}
-
-.quote {
-  margin: 22px 0 0;
-  color: var(--muted);
+  transform: translateX(8px);
 }
 
 @media (max-width: 900px) {

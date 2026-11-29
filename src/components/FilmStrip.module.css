@@ -92,9 +92,9 @@
   gap: 8px;
   padding: 22px;
   background:
-    radial-gradient(120% 90% at 85% 10%, rgba(232, 163, 61, 0.28), transparent 55%),
-    radial-gradient(80% 70% at 0% 100%, rgba(239, 233, 223, 0.06), transparent 60%),
-    linear-gradient(160deg, #1d1a16, #0d0c0b);
+    radial-gradient(120% 90% at 85% 10%, rgba(104, 155, 242, 0.2), transparent 55%),
+    radial-gradient(80% 70% at 0% 100%, rgba(238, 241, 246, 0.06), transparent 60%),
+    linear-gradient(160deg, #171b22, #0d0f13);
   transition: transform 1.2s var(--ease-out);
 }
 

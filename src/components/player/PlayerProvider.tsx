@@ -20,6 +20,7 @@ type PlayerContext = {
   progress: number;
   play: (i: number) => void;
   toggle: () => void;
+  prev: () => void;
   next: () => void;
   prefetch: () => void;
 };
@@ -51,7 +52,7 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
       .catch(() => null)
       .then((data) => {
         setMeta((m) => ({ ...m, [i]: data ? { status: 'ready', data } : { status: 'unavailable' } }));
-        if (!data) resolved.current.delete(i); // nouvel essai possible plus tard
+        if (!data) resolved.current.delete(i);
         return data;
       });
     resolved.current.set(i, p);
@@ -62,7 +63,6 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
     (i: number) => {
       const el = audio.current;
       if (!el) return;
-      // Même titre déjà chargé : pause / reprise ; sinon (y compris extrait indisponible) on (re)charge
       if (currentRef.current === i && el.src) {
         if (el.paused) void el.play().catch(() => setPlaying(false));
         else el.pause();
@@ -85,6 +85,11 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
     },
     [resolve],
   );
+
+  const prev = useCallback(() => {
+    const i = currentRef.current === null ? 0 : (currentRef.current - 1 + tracks.length) % tracks.length;
+    play(i);
+  }, [play]);
 
   const next = useCallback(() => {
     const i = currentRef.current === null ? 0 : (currentRef.current + 1) % tracks.length;
@@ -109,7 +114,7 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
     const onTime = () => setProgress(el.duration ? el.currentTime / el.duration : 0);
     const onEnded = () => {
       const i = currentRef.current === null ? 0 : (currentRef.current + 1) % tracks.length;
-      currentRef.current = null; // force le chargement du titre suivant
+      currentRef.current = null;
       play(i);
     };
     el.addEventListener('play', onPlay);
@@ -141,10 +146,11 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
       progress,
       play,
       toggle,
+      prev,
       next,
       prefetch,
     }),
-    [meta, current, playing, progress, play, toggle, next, prefetch],
+    [meta, current, playing, progress, play, toggle, prev, next, prefetch],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

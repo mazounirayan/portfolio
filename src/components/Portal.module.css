@@ -1,17 +1,19 @@
 .portal_section {
   position: relative;
+  border-top: 1px solid var(--line);
 }
 
 .stage {
   position: relative;
   min-height: 100svh;
-  padding: 90px var(--gutter);
+  padding: clamp(56px, 8vh, 90px) var(--gutter);
   overflow: hidden;
+  background: var(--bg);
 }
 
 .head {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -38,23 +40,25 @@
 
 .glow {
   position: absolute;
-  top: 50%;
+  top: 44%;
   left: 50%;
-  width: 70vmin;
-  height: 70vmin;
+  z-index: 0;
+  width: min(56vmin, 520px);
+  height: min(56vmin, 520px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(232, 163, 61, 0.22) 0%, rgba(232, 163, 61, 0.06) 40%, transparent 70%);
-  filter: blur(10px);
+  background: radial-gradient(circle, rgba(104, 155, 242, 0.14) 0%, rgba(104, 155, 242, 0.03) 45%, transparent 70%);
+  filter: blur(12px);
   pointer-events: none;
 }
 
 .portal {
   position: absolute;
-  top: 50%;
+  top: 44%;
   left: 50%;
-  width: min(78vmin, 760px);
+  z-index: 1;
+  width: min(56vmin, 500px);
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.45;
 }
 
 .list {
@@ -63,7 +67,7 @@
   padding: 0;
 }
 
-/* Mouvement actif : toutes les époques se superposent au centre de la scène */
+/* Mouvement actif : toutes les époques se superposent proprement */
 [data-motion='on'] .stage {
   height: 100svh;
 }
@@ -76,22 +80,30 @@
 
 .year {
   position: absolute;
-  top: 50%;
+  top: 44%;
   left: 50%;
-  font-family: var(--font-serif), serif;
-  font-size: clamp(120px, 30vw, 460px);
+  z-index: 2;
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(80px, 16vw, 220px);
   line-height: 1;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(239, 233, 223, 0.6);
+  -webkit-text-stroke: 1.2px rgba(238, 241, 246, 0.45);
   white-space: nowrap;
 }
 
 .caption {
   position: absolute;
   left: var(--gutter);
-  bottom: 9vh;
-  max-width: 440px;
+  bottom: clamp(44px, 7vh, 72px);
+  z-index: 4;
+  max-width: 520px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(11, 13, 16, 0.88);
+  backdrop-filter: blur(8px);
 }
 
 .caption span {
@@ -99,24 +111,26 @@
 }
 
 .caption h3 {
-  margin: 10px 0 8px;
-  font-family: var(--font-serif), serif;
-  font-weight: 400;
-  font-size: clamp(34px, 4.2vw, 60px);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  margin: 8px 0 8px;
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(24px, 2.8vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .caption p {
   margin: 0;
   color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .hint {
   position: absolute;
   right: var(--gutter);
-  bottom: 9vh;
-  z-index: 3;
+  bottom: clamp(84px, 10vh, 110px);
+  z-index: 4;
   margin: 0;
   color: var(--muted);
 }
@@ -149,20 +163,30 @@
 .portal_section:not([data-motion='on']) .caption {
   position: static;
   max-width: 640px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 @media (max-width: 820px) {
+  .portal,
+  .glow,
+  .year {
+    top: 38%;
+  }
+
+  .portal {
+    width: min(64vw, 310px);
+  }
+
   .hint {
-    top: 150px;
+    top: 108px;
     bottom: auto;
   }
 
   .caption {
     right: var(--gutter);
-    bottom: 7vh;
-  }
-
-  .year {
-    top: 42%;
+    bottom: 84px;
+    padding: 16px 18px;
   }
 }

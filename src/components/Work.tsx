@@ -20,6 +20,7 @@ export default function Work() {
           <span className={styles.rule} data-rule aria-hidden="true" />
           <div className={styles.side}>
             <span className={styles.period}>{job.period}</span>
+            <span className={`mono ${styles.context}`}>{job.context}</span>
           </div>
           <div className={styles.body}>
             <h3 className={styles.org}>
@@ -42,9 +43,7 @@ export default function Work() {
             </ul>
             <ul className={styles.stack} aria-label="Technologies" data-reveal>
               {job.stack.map((s) => (
-                <li key={s}>
-                  {s}
-                </li>
+                <li key={s}>{s}</li>
               ))}
             </ul>
           </div>

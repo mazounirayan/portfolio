@@ -11,6 +11,7 @@ import styles from './FilmStrip.module.css';
 const slots = photoSlots(photos);
 
 // Bande de film : le scroll vertical fait défiler la pellicule (ordinateur), glisser natif sur tactile
+// Note : section actuellement masquée momentanément dans src/app/page.tsx en attendant les vrais tirages.
 export default function FilmStrip() {
   const root = useRef<HTMLElement>(null);
   useReveal(root);
@@ -63,7 +64,7 @@ export default function FilmStrip() {
         <ol className={styles.track}>
           {slots.map((slot) => (
             <li key={slot.frame} className={styles.cell}>
-              <div className={styles.frame} data-cursor="lens" data-cursor-label="Voir">
+              <div className={styles.frame}>
                 {slot.kind === 'image' ? (
                   <img src={slot.src} alt={slot.label} loading="lazy" />
                 ) : (

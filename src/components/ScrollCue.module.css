@@ -4,9 +4,9 @@
   align-items: center;
   gap: 14px;
   padding: 12px 22px 12px 14px;
-  border: 1px solid rgba(232, 163, 61, 0.55);
+  border: 1px solid rgba(104, 155, 242, 0.45);
   border-radius: 60px;
-  background: rgba(232, 163, 61, 0.08);
+  background: rgba(104, 155, 242, 0.08);
   color: var(--ink);
   transition: background 0.4s, border-color 0.4s, transform 0.5s var(--ease-out);
 }
@@ -23,7 +23,7 @@
 }
 
 .cue:hover {
-  background: rgba(232, 163, 61, 0.18);
+  background: rgba(104, 155, 242, 0.16);
   border-color: var(--accent);
   transform: translateY(2px);
 }

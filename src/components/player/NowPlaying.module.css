@@ -1,16 +1,37 @@
 .pill {
   position: fixed;
   right: var(--gutter);
-  bottom: 22px;
+  bottom: 18px;
   z-index: 70;
   display: flex;
   align-items: stretch;
-  max-width: min(360px, calc(100vw - 2 * var(--gutter)));
+  max-width: min(340px, calc(100vw - 2 * var(--gutter)));
   border: 1px solid var(--line);
   border-radius: 40px;
-  background: rgba(18, 18, 20, 0.82);
+  background: rgba(16, 19, 24, 0.9);
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+
+.compact {
+  max-width: none;
+}
+
+.compactBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.compactBtn:hover {
+  color: var(--accent);
+}
+
+.compactLabel {
+  font-size: 12px;
 }
 
 .main {
@@ -18,7 +39,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 9px 8px 9px 16px;
+  padding: 8px 8px 8px 14px;
   text-align: left;
 }
 
@@ -30,7 +51,7 @@
 }
 
 .text .mono {
-  font-size: 9px;
+  font-size: 10px;
   color: var(--accent);
 }
 
@@ -42,14 +63,35 @@
   color: var(--ink);
 }
 
-.next {
-  padding: 0 16px 0 10px;
+.next,
+.collapse {
+  padding: 0 12px;
   border-left: 1px solid var(--line);
   color: var(--muted);
   font-size: 14px;
   transition: color 0.3s;
 }
 
-.next:hover {
+.collapse {
+  padding-right: 14px;
+}
+
+.next:hover,
+.collapse:hover {
   color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .pill {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .compactBtn {
+    padding: 11px;
+  }
+
+  .compactLabel {
+    display: none;
+  }
 }
