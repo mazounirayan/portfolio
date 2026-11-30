@@ -85,7 +85,8 @@
   z-index: 2;
   font-family: var(--font-serif), var(--font-sans), sans-serif;
   font-weight: 600;
-  font-size: clamp(80px, 16vw, 220px);
+  /* Calée sur le diamètre de l'anneau : l'année tient à l'intérieur du cercle */
+  font-size: calc(min(56vmin, 500px) * 0.27);
   line-height: 1;
   letter-spacing: -0.05em;
   color: transparent;
@@ -177,6 +178,10 @@
 
   .portal {
     width: min(64vw, 310px);
+  }
+
+  .year {
+    font-size: calc(min(64vw, 310px) * 0.27);
   }
 
   .hint {

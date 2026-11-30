@@ -6,7 +6,7 @@ import Work from '@/components/Work';
 import Interests from '@/components/Interests';
 // import FilmStrip from '@/components/FilmStrip'; // Masqué momentanément en attendant les vrais tirages photo (voir src/content/photos.ts)
 import Contact from '@/components/Contact';
-// import LoopEnd from '@/components/LoopEnd'; // Retiré pour éviter la téléportation en haut de page en bas du footer
+import LoopEnd from '@/components/LoopEnd';
 import PlayerProvider from '@/components/player/PlayerProvider';
 import Playlist from '@/components/player/Playlist';
 import NowPlaying from '@/components/player/NowPlaying';
@@ -24,6 +24,7 @@ export default function Home() {
           {/* <FilmStrip /> */}
           <Playlist />
           <Contact />
+          <LoopEnd />
         </main>
         <NowPlaying />
       </SmoothScroll>

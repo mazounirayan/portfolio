@@ -29,7 +29,7 @@ function Letters({ word, className }: { word: string; className?: string }) {
   );
 }
 
-/** `clone` : copie statique du premier écran (conservée pour compatibilité) */
+/** `clone` : copie statique du premier écran, placée en fin de page pour la boucle */
 export default function Hero({ clone = false }: { clone?: boolean }) {
   const root = useRef<HTMLElement>(null);
 
@@ -124,7 +124,7 @@ export default function Hero({ clone = false }: { clone?: boolean }) {
         </div>
 
         <div className={styles.visual}>
-          <Ring progress={clone ? 1 : 0.12} photoSrc={assetPath(profile.photo)} />
+          <Ring progress={0.12} photoSrc={assetPath(profile.photo)} />
         </div>
       </div>
     </header>
