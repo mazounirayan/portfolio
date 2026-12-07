@@ -20,6 +20,8 @@ export type LabItem = {
   demo?: string;
   code?: string;
   hidden?: boolean;
+  // data : projets data & IA, affichés dans leur propre bloc en tête
+  area?: 'data';
 };
 
 const gh = 'https://github.com/mazounirayan/';
@@ -27,8 +29,23 @@ const pages = 'https://mazounirayan.github.io/';
 
 export const work: Job[] = [
   {
+    org: 'RT Solutions',
+    role: 'Développeur IA — analyse de rayons et prévision des ventes',
+    context: 'Projet de fin d’études, puis mission freelance',
+    period: 'Mars — nov. 2026',
+    summary: 'Mémoire de fin d’études (mars à juin 2026) prolongé en mission freelance (juillet à novembre) : une plateforme IA pour la grande distribution, qui analyse les rayons à partir d’une simple photo.',
+    points: [
+      'J’ai découpé et développé le back-end en 5 microservices Python avec FastAPI.',
+      'J’ai intégré YOLOv11 pour détecter les produits en rayon et des modèles multimodaux (VLM/LLM) pour les identifier par leur code EAN.',
+      'J’ai développé un module de prévision des ventes qui croise l’historique avec la météo et le calendrier scolaire.',
+      'J’ai construit le tableau de bord web en Next.js et l’application mobile terrain en React Native.',
+      'J’ai formé le client à son produit et à l’usage de l’IA pour le faire évoluer.',
+    ],
+    stack: ['Python', 'FastAPI', 'YOLOv11', 'VLM / LLM', 'Prévision', 'Next.js'],
+  },
+  {
     org: 'PistaPart',
-    role: 'Développeur freelance — catalogue e-commerce Shopify',
+    role: 'Développeur freelance — données catalogue e-commerce',
     context: 'Mission freelance',
     period: 'Oct. 2026 — aujourd’hui',
     summary: 'Je prépare et automatise la mise en ligne d’un catalogue complet de pneumatiques sur Shopify.',
@@ -37,40 +54,59 @@ export const work: Job[] = [
       'J’ai écrit des scripts Python pour nettoyer, valider et transformer les fichiers fournisseurs bruts.',
       'J’ai automatisé la génération et l’import de catalogues CSV fiabilisés dans Shopify.',
     ],
-    stack: ['Python', 'Shopify', 'Automatisation CSV'],
+    stack: ['Python', 'Nettoyage de données', 'CSV', 'Shopify'],
   },
   {
     org: 'Novxtel',
-    role: 'Développeur full-stack .NET / Angular',
+    role: 'Développeur full-stack — ERP en production',
     context: 'Alternance · 3 ans',
     period: 'Nov. 2023 — Sept. 2026',
     summary: 'Pendant trois ans, j’ai développé et fait évoluer un ERP de gestion de séjours utilisé chaque jour dans plus de 10 établissements par plus de 700 personnes.',
     points: [
-      'J’ai développé le module de borne libre-service relié au terminal de paiement : encaissements, annulations, gestion des délais dépassés (timeouts) et impression des tickets.',
-      'J’ai implémenté la mise en conformité fiscale NF525 : signature cryptographique RSA/SHA-256 et journal d’opérations non modifiable.',
-      'J’ai mis en place la génération des factures, avoirs et tickets avec QuestPDF et écrit les procédures stockées SQL Server pour la clôture de caisse et le reporting.',
-      'J’ai développé une application iOS en Swift connectée à l’ERP (connexion par token et scan de QR codes) et branché les messages télécoms via RabbitMQ.',
-      'J’ai mené les migrations techniques de Xamarin vers .NET 6 et d’Angular 11 vers Angular 18 sans interrompre l’exploitation.',
+      'J’ai écrit les procédures stockées SQL Server pour la clôture journalière, l’archivage et les statistiques multi-établissement, ainsi que les tableaux de bord qui en sortent.',
+      'J’ai assuré le support utilisateurs : tickets ServiceNow, prise en main à distance avec TeamViewer, suivi des anomalies dans Jira.',
+      'J’ai développé le module de borne libre-service relié au terminal de paiement et la mise en conformité fiscale NF525 (signature RSA/SHA-256).',
+      'J’ai développé une application iOS en Swift connectée à l’ERP et mené les migrations vers .NET 6 et Angular 18 sans interrompre l’exploitation.',
     ],
-    stack: ['C#', 'ASP.NET', 'Angular', 'SQL Server', 'Swift', 'RabbitMQ'],
-  },
-  {
-    org: 'RT Solutions',
-    role: 'SmartShelf AI — analyse de rayons par vision par ordinateur',
-    context: 'Projet de fin d’études',
-    period: '2026',
-    summary: 'J’ai conçu et développé une application capable d’analyser les rayons d’un supermarché à partir d’une simple photo.',
-    points: [
-      'J’ai découpé et développé le back-end en 5 microservices Python avec FastAPI.',
-      'J’ai intégré YOLOv11 pour détecter les produits en rayon et des modèles multimodaux (VLM/LLM) pour lire les codes EAN.',
-      'J’ai développé un module de prévision des stocks en croisant les données avec la météo et le calendrier scolaire.',
-      'J’ai construit le tableau de bord web en Next.js et l’application mobile terrain en React Native.',
-    ],
-    stack: ['Python', 'FastAPI', 'YOLOv11', 'VLM / LLM', 'Next.js', 'React Native'],
+    stack: ['SQL Server', 'C#', 'ASP.NET', 'Angular', 'ServiceNow', 'Jira'],
   },
 ];
 
 export const labo: LabItem[] = [
+  // Projets data & IA, affichés en premier
+  {
+    name: 'J.A.R.V.I.S',
+    kind: 'IA · Assistant LLM',
+    line: 'Assistant personnel qui discute avec un modèle Ollama local ou Gemini et agit sur le PC (tâches, notes, fichiers, n8n, voix), avec une confirmation à jeton unique avant chaque action.',
+    stack: ['TypeScript', 'Ollama', 'Gemini', 'n8n'],
+    image: 'projects/jarvis.webp',
+    demo: `${pages}JarvisVibeCoding/`,
+    code: `${gh}JarvisVibeCoding`,
+    area: 'data',
+  },
+  {
+    name: 'AgroFrugal',
+    kind: 'IA · NLP frugal',
+    line: 'Diagnostic agricole par SMS : DistilBERT quantifié en INT8 (253 → 131 Mo), servi par FastAPI avec cache Redis, et une « Green Gate » en CI qui bloque le déploiement si la précision ou le CO₂ dérapent. Projet étudiant ESGI.',
+    stack: ['Python', 'DistilBERT', 'FastAPI', 'Redis', 'CodeCarbon'],
+    code: `${gh}Agrofrugal`,
+    area: 'data',
+  },
+  {
+    name: 'Pipeline Big Data automobile',
+    kind: 'Data · Big Data',
+    line: 'Données brutes du marché automobile traitées avec PySpark, stockées dans un entrepôt PostgreSQL et affichées dans Grafana, avec un modèle de prédiction de prix. Projet étudiant ESGI.',
+    stack: ['PySpark', 'PostgreSQL', 'Grafana', 'scikit-learn'],
+    area: 'data',
+  },
+  {
+    name: 'Machine learning appliqué',
+    kind: 'Data · ML',
+    line: 'Nettoyage et visualisation de données, puis classification supervisée et clustering dans des notebooks. Projet étudiant ESGI.',
+    stack: ['Python', 'pandas', 'scikit-learn', 'Jupyter'],
+    code: `${gh}ML_5AL2`,
+    area: 'data',
+  },
   {
     name: 'Student Project Manager',
     kind: 'Web · Éducation',
@@ -116,11 +152,10 @@ export const labo: LabItem[] = [
     demo: `${pages}gazette-du-manoir/`,
     code: `${gh}gazette-du-manoir`,
   },
-  // Masqué pour éviter le doublon visuel avec RT Solutions — SmartShelf AI dans Expérience professionnelle
+  // Masqué : déjà présenté dans l’expérience RT Solutions
   { name: 'ShelfScan', kind: 'Vision · Retail', line: 'Analyse d’une photo de rayon : produits détectés, facings et indicateurs.', hidden: true },
   { name: 'ScentRadar', kind: 'Data · Découverte', line: 'Trouver un parfum proche par ses accords, son prix et sa saison.', hidden: true },
   { name: 'DocPDF', kind: 'Outil · Document', line: 'Traitement et génération de documents PDF.', hidden: true },
-  { name: 'J.A.R.V.I.S', kind: 'IA · Assistant', line: 'Un assistant personnel fait de LLM, d’agents et de workflows n8n.', hidden: true },
   { name: 'AutoTikTok', kind: 'Automatisation', line: 'Un pipeline qui crée et publie des vidéos sans intervention.', hidden: true },
   { name: 'Agent Postulant', kind: 'IA · Emploi', line: 'Un agent qui prépare les candidatures à ma place.', hidden: true },
   {

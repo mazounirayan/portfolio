@@ -18,7 +18,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: 'Rayan Mazouni — Portfolio',
-  description: 'Développeur full-stack .NET / Angular. Parcours, expérience, projets et centres d’intérêt.',
+  description: 'Développeur Data & IA, en recherche d’alternance (Mastère 2 I.A., Dev & Datas, IPSSI). Parcours, expérience, projets et centres d’intérêt.',
 };
 
 export const viewport: Viewport = {

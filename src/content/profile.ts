@@ -1,18 +1,18 @@
-// Sources : CV développeur (cv/), portfolio v3.2 (monportfolio/portfolio/index.html), vault/profile.
+// Sources : CV alternance Data & IA (vault/cv/offres/52_alt_spontanee_data_ia), vault/profile.
 
 export const profile = {
   name: 'Rayan Mazouni',
   firstName: 'Rayan',
   lastName: 'Mazouni',
-  role: 'Développeur full-stack .NET / Angular',
-  availability: 'Basé à Paris, ouvert à un poste en CDI ou à une mission freelance (sur site ou remote).',
+  role: 'Développeur Data & IA',
+  availability: 'Basé à Paris, je cherche une alternance en data ou en IA pour mon Mastère 2 I.A., Dev & Datas à l’IPSSI : 1 semaine école / 3 semaines entreprise, contrat d’apprentissage de 12 mois, disponible tout de suite.',
   intro:
-    'Spécialisé en C#, ASP.NET, Angular et SQL Server. Après trois ans d’alternance chez Novxtel sur un ERP utilisé chaque jour par plus de 700 personnes et un Mastère Architecture Logicielle à l’ESGI, je conçois et fais évoluer des applications métier fiables.',
+    'Python, SQL, LLM et vision par ordinateur. Avec RT Solutions, j’ai construit une plateforme IA pour la grande distribution : détection des produits en rayon, modèles multimodaux et prévision des ventes. Avant ça, trois ans d’alternance chez Novxtel sur un ERP utilisé chaque jour par plus de 700 personnes : SQL Server, tableaux de bord et support utilisateurs.',
   tagline: 'Merci de votre visite.',
   email: 'mazounirayan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rayan-mazouni',
   github: 'https://github.com/mazounirayan',
-  cvPath: 'cv/CV_Rayan_Mazouni_Developpeur_NET_Angular.pdf',
+  cvPath: 'cv/CV_Rayan_Mazouni_Alternance_Data_IA.pdf',
   photo: 'rayan.webp',
 };
 
@@ -36,12 +36,12 @@ export const eras: Era[] = [
   },
   {
     year: '2026',
-    title: 'SmartShelf AI & Freelance',
-    detail: 'Mémoire de fin d’études avec RT Solutions (analyse de rayons par IA), fin de l’alternance chez Novxtel et début en freelance (PistaPart).',
+    title: 'RT Solutions & IA',
+    detail: 'Mémoire de fin d’études avec RT Solutions (analyse de rayons par IA, prévision des ventes), prolongé en mission freelance. Fin de l’alternance chez Novxtel.',
   },
   {
     year: 'Après',
-    title: 'Architecte logiciel',
-    detail: 'Ce que je veux approfondir : architectures orientées événements, systèmes distribués et observabilité.',
+    title: 'Mastère 2 I.A., Dev & Datas',
+    detail: 'École IPSSI Paris, 2026 – 2027, en alternance. Ce que je veux approfondir : pipelines de données, LLM en production et mise en production des modèles.',
   },
 ];
