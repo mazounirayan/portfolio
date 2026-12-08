@@ -1,18 +1,18 @@
-// Sources : CV alternance Data & IA (vault/cv/offres/52_alt_spontanee_data_ia), vault/profile.
+// Sources : CV générique Développeur & IA (vault/cv/offres/53_cdi_defaut_hellowork), vault/profile.
 
 export const profile = {
   name: 'Rayan Mazouni',
   firstName: 'Rayan',
   lastName: 'Mazouni',
-  role: 'Développeur Data & IA',
-  availability: 'Basé à Paris, je cherche une alternance en data ou en IA pour mon Mastère 2 I.A., Dev & Datas à l’IPSSI : 1 semaine école / 3 semaines entreprise, contrat d’apprentissage de 12 mois, disponible tout de suite.',
+  role: 'Développeur & IA',
+  availability: 'Basé à Paris, je cherche un poste en développement, data ou IA.',
   intro:
     'Python, SQL, LLM et vision par ordinateur. Avec RT Solutions, j’ai construit une plateforme IA pour la grande distribution : détection des produits en rayon, modèles multimodaux et prévision des ventes. Avant ça, trois ans d’alternance chez Novxtel sur un ERP utilisé chaque jour par plus de 700 personnes : SQL Server, tableaux de bord et support utilisateurs.',
   tagline: 'Merci de votre visite.',
   email: 'mazounirayan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rayan-mazouni',
   github: 'https://github.com/mazounirayan',
-  cvPath: 'cv/CV_Rayan_Mazouni_Alternance_Data_IA.pdf',
+  cvPath: 'cv/CV_Rayan_Mazouni_Dev_Data_IA.pdf',
   photo: 'rayan.webp',
 };
 
@@ -41,7 +41,7 @@ export const eras: Era[] = [
   },
   {
     year: 'Après',
-    title: 'Mastère 2 I.A., Dev & Datas',
-    detail: 'École IPSSI Paris, 2026 – 2027, en alternance. Ce que je veux approfondir : pipelines de données, LLM en production et mise en production des modèles.',
+    title: 'La suite',
+    detail: 'Continuer entre développement, data et IA. Ce que je veux approfondir : pipelines de données, LLM en production et mise en production des modèles.',
   },
 ];
